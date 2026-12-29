@@ -3,7 +3,7 @@ import io
 import unittest
 from datetime import date
 
-from date_names import days_between, long_date, week_start
+from date_names import days_between, long_date, week_number, week_start
 from date_names.cli import main
 
 
@@ -15,6 +15,14 @@ class DatesTest(unittest.TestCase):
     def test_refuses_another_first_day(self):
         with self.assertRaisesRegex(ValueError, "not on friday"):
             week_start(date(2026, 5, 1), "friday")
+
+    def test_week_number_around_new_year(self):
+        self.assertEqual(week_number(date(2026, 1, 1)), "2026-W01")
+        self.assertEqual(week_number(date(2027, 1, 1)), "2026-W53")
+        self.assertEqual(week_number(date(2024, 12, 30)), "2025-W01")
+
+    def test_week_number_pads_single_digit_weeks(self):
+        self.assertEqual(week_number(date(2026, 2, 1)), "2026-W05")
 
     def test_counts_days_both_ways(self):
         self.assertEqual(days_between(date(2028, 2, 28), date(2028, 3, 1)), 2)
