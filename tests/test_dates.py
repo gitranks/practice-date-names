@@ -25,6 +25,13 @@ class DatesTest(unittest.TestCase):
         self.assertEqual(long_date(date(2026, 5, 22)), "Friday, May 22nd, 2026")
         self.assertEqual(long_date(date(2026, 5, 1), "de"), "Freitag, 1. Mai 2026")
 
+    def test_days_11_to_13_end_in_th(self):
+        self.assertEqual(long_date(date(2026, 5, 11)), "Monday, May 11th, 2026")
+        self.assertEqual(long_date(date(2026, 5, 12)), "Tuesday, May 12th, 2026")
+        self.assertEqual(long_date(date(2026, 5, 13)), "Wednesday, May 13th, 2026")
+        self.assertEqual(long_date(date(2026, 5, 23)), "Saturday, May 23rd, 2026")
+        self.assertEqual(long_date(date(2026, 5, 31)), "Sunday, May 31st, 2026")
+
 
 class CliTest(unittest.TestCase):
     def test_prints_the_date_and_its_week(self):
