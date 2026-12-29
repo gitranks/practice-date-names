@@ -12,6 +12,11 @@ class DatesTest(unittest.TestCase):
         for day in (date(2026, 4, 27), date(2026, 5, 1), date(2026, 5, 3)):
             self.assertEqual(week_start(day), date(2026, 4, 27))
 
+    def test_a_week_can_start_on_sunday(self):
+        for day in (date(2026, 4, 26), date(2026, 4, 27), date(2026, 5, 1), date(2026, 5, 2)):
+            self.assertEqual(week_start(day, "sunday"), date(2026, 4, 26))
+        self.assertEqual(week_start(date(2026, 5, 3), "sunday"), date(2026, 5, 3))
+
     def test_refuses_another_first_day(self):
         with self.assertRaisesRegex(ValueError, "not on friday"):
             week_start(date(2026, 5, 1), "friday")
