@@ -38,6 +38,11 @@ class ParseMonthTest(unittest.TestCase):
         self.assertEqual(parse_month("September"), 9)
         self.assertEqual(parse_month(" Sep "), 9)
         self.assertEqual(parse_month("Okt", "de"), 10)
+        self.assertEqual(parse_month("sep"), 9)
+        self.assertEqual(parse_month("Sept."), 9)
+        self.assertEqual(parse_month("SEPTEMBER"), 9)
+        self.assertEqual(parse_month("märz", "de"), 3)
+        self.assertEqual(parse_month("Okt.", "de"), 10)
 
     def test_refuses_what_is_no_month_and_what_could_be_two(self):
         for text in ("", "Ju", "Mars", "Maybe"):

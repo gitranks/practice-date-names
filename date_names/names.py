@@ -31,8 +31,10 @@ def weekday_name(weekday: int, language: str = "en") -> str:
 def parse_month(text: str, language: str = "en") -> int:
     """The number of a month from its name, or from the first three letters or more of it."""
     start = text.strip()
+    start = start[:-1] if start.endswith(".") else start
+    start = start.casefold()
     if len(start) >= 3:
         for number, name in enumerate(NAMES[language]["months"], start=1):
-            if name.startswith(start):
+            if name.casefold().startswith(start):
                 return number
     raise ValueError(f"{text!r} is no month")
