@@ -14,25 +14,31 @@ def languages() -> List[str]:
     return list(NAMES)
 
 
+def _names_for(language: str) -> Dict[str, List[str]]:
+    if language not in NAMES:
+        raise ValueError(f"there are no names in {language!r}, only in: {', '.join(languages())}")
+    return NAMES[language]
+
+
 def month_name(month: int, language: str = "en") -> str:
     """The name of a month, 1 for January to 12 for December."""
     if not 1 <= month <= 12:
         raise ValueError(f"there is no month {month}")
-    return NAMES[language]["months"][month - 1]
+    return _names_for(language)["months"][month - 1]
 
 
 def weekday_name(weekday: int, language: str = "en") -> str:
     """The name of a weekday, 1 for Monday to 7 for Sunday, as ISO 8601 counts them."""
     if not 1 <= weekday <= 7:
         raise ValueError(f"there is no weekday {weekday}")
-    return NAMES[language]["weekdays"][weekday - 1]
+    return _names_for(language)["weekdays"][weekday - 1]
 
 
 def parse_month(text: str, language: str = "en") -> int:
     """The number of a month from its name, or from the first three letters or more of it."""
     start = text.strip()
     if len(start) >= 3:
-        for number, name in enumerate(NAMES[language]["months"], start=1):
+        for number, name in enumerate(_names_for(language)["months"], start=1):
             if name.startswith(start):
                 return number
     raise ValueError(f"{text!r} is no month")

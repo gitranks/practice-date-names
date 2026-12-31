@@ -1,9 +1,10 @@
 import json
 import unittest
+from datetime import date
 from pathlib import Path
 
 import date_names.names as names
-from date_names import languages, month_name, parse_month, weekday_name
+from date_names import languages, long_date, month_name, parse_month, weekday_name
 
 
 class NamesTest(unittest.TestCase):
@@ -19,6 +20,19 @@ class NamesTest(unittest.TestCase):
                 month_name(wrong)
         with self.assertRaisesRegex(ValueError, "there is no weekday 8"):
             weekday_name(8)
+
+    def test_unknown_language_lists_available_languages(self):
+        expected = f"there are no names in 'xx', only in: {', '.join(languages())}"
+        for function, argument in (
+            (month_name, 1),
+            (weekday_name, 1),
+            (parse_month, "January"),
+            (long_date, date(2026, 1, 1)),
+        ):
+            with self.subTest(function=function.__name__):
+                with self.assertRaises(ValueError) as error:
+                    function(argument, "xx")
+                self.assertEqual(str(error.exception), expected)
 
     def test_every_language_is_whole(self):
         self.assertIn("en", languages())
