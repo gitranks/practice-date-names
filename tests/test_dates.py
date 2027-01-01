@@ -20,6 +20,11 @@ class DatesTest(unittest.TestCase):
         self.assertEqual(days_between(date(2028, 2, 28), date(2028, 3, 1)), 2)
         self.assertEqual(days_between(date(2026, 5, 2), date(2026, 5, 1)), -1)
 
+    def test_english_dates_use_th_for_11_to_13(self):
+        self.assertEqual(long_date(date(2026, 5, 11)), "Monday, May 11th, 2026")
+        self.assertEqual(long_date(date(2026, 5, 12)), "Tuesday, May 12th, 2026")
+        self.assertEqual(long_date(date(2026, 5, 13)), "Wednesday, May 13th, 2026")
+
     def test_writes_a_date_out(self):
         self.assertEqual(long_date(date(2026, 5, 1)), "Friday, May 1st, 2026")
         self.assertEqual(long_date(date(2026, 5, 22)), "Friday, May 22nd, 2026")
