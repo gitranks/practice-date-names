@@ -25,6 +25,8 @@ def days_between(start: date, end: date) -> int:
 
 def ordinal(number: int) -> str:
     """The number as English counts days: 1st, 2nd, 3rd, 4th."""
+    if 11 <= number % 100 <= 13:
+        return f"{number}th"
     ending = {1: "st", 2: "nd", 3: "rd"}.get(number % 10, "th")
     return f"{number}{ending}"
 
