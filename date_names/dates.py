@@ -9,7 +9,8 @@ def week_start(day: date, first: str = "monday") -> date:
     """The first day of the week that `day` is in. `first` is the day a week starts on, `monday` or `sunday`."""
     if first not in ("monday", "sunday"):
         raise ValueError(f"a week starts on monday or sunday, not on {first}")
-    return day - timedelta(days=day.weekday())
+    first_weekday = 6 if first == "sunday" else 0
+    return day - timedelta(days=(day.weekday() - first_weekday) % 7)
 
 
 def week_number(day: date) -> str:
